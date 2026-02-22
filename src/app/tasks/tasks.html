@@ -1,0 +1,41 @@
+@if(addTask){
+<app-add-task
+  [id]="user.id"
+  (close)="closeAddingTask()"
+/>
+}
+<app-card>
+  <section id="tasks">
+    <header>
+      <h2>{{user.name}}'s Tasks</h2>
+      <menu>
+        <button (click)="openAddingTask()">
+          Add Task
+        </button>
+      </menu>
+    </header>
+
+    <ul class="hide-scroll">
+      @if(getUserTasks.length>0) { @for (task of getUserTasks; track task.id) {
+      <li>
+        <app-task [task]="task"  />
+      </li>
+      } }@else { {{user.name}} has no tasks }
+    </ul>
+  </section>
+</app-card>
+<!-- <section id="tasks">
+  <header>
+    <h2>{{user().name}}'s Tasks</h2>
+    <menu>
+      <button>Add Task</button>
+    </menu>
+  </header>
+  <ul class="hide-scroll">
+    @for (task of getUserTask(); track task.id) {
+    <li>
+      <app-task [task]="task" />
+    </li>
+    }
+  </ul>
+</section> -->
